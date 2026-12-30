@@ -2,6 +2,12 @@
 
 Find a local technician, choose a visit time and pay for an accepted booking. This is the Assignment 5 client for the [FixItNow API](https://github.com/sabithossen4/Fixitnow_Backend).
 
+## Production
+
+[Open FixItNow](https://fixitnow-b7a5.vercel.app) · [Sign in](https://fixitnow-b7a5.vercel.app/auth/login) · [Browse services](https://fixitnow-b7a5.vercel.app/services)
+
+The production frontend runs on Vercel with the Render API and Stripe sandbox. The payment screen is for test transactions only. No real card details should be entered. The [integration guide](API_INTEGRATION.md) lists the required backend modules and deployment checks.
+
 ## Run locally
 
 Use Node.js 22 LTS or newer and npm. From the repository root run `npm ci`. Copy `.env.example` to `.env.local` and set the following variables.

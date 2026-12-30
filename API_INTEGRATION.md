@@ -20,6 +20,12 @@ The browser calls the same-origin /api route. The Next.js handler forwards reque
 | Admin | GET /admin/categories, POST /admin/categories, PATCH /admin/categories/:id | name, description, isActive |
 | Admin | GET /admin/bookings | Monitor recent jobs and sum PAID, IN_PROGRESS and COMPLETED totals. Cancelled jobs are excluded. This measures paid job volume, not net settlement. |
 
+## Production smoke tests
+
+Use https://fixitnow-b7a5.vercel.app as the browser origin. Verify guest redirects, all three account roles and the booking lifecycle in separate sessions. Start with a future time slot and an active service. After acceptance, test a cancelled checkout, a declined test card and a successful Stripe sandbox payment. Check that the payments table has one completed payment for the successful booking, starting the job prevents cancellation, and only one review is accepted after completion.
+
+To validate the scheduler release, save an HTTPS photo on a technician profile, block an empty future slot, verify that the public profile shows the disabled time, then reopen it. An occupied slot must reject reopening. A 404 on PATCH /technician/availability/:id indicates the route is missing on the deployed API. A 400 when adding image to an otherwise valid profile may indicate the original strict profile schema is still running.
+
 ## Verification and errors
 
 The route guard verifies identity with /auth/me for protected pages. Role mismatches redirect to the signed-in dashboard. The backend enforces permission and ownership on each request. Mutations require the same origin and X-Fixit header. The API client unwraps data, shows field errors from errorDetails and reports failures via inline alerts or status messages. Queries refresh after mutations. A conflicting booking or duplicate review is rejected by the API. The browser remembers submitted review IDs on this device because the booking list omits review details.
